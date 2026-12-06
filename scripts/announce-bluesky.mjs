@@ -158,14 +158,22 @@ if (posts.length === 0) {
   process.exit(0)
 }
 
+// The PDS reads any identifier containing '@' as an email address, so a handle stored as
+// '@name.bsky.social' is rejected with "Address local part cannot be empty". Accept that
+// form too. An email identifier passes through untouched: its local part is never empty.
+const identifier = process.env.BLUESKY_HANDLE?.trim().replace(/^@+/, '')
+
 if (dryRun || !process.env.BLUESKY_HANDLE || !process.env.BLUESKY_APP_PASSWORD) {
   if (!dryRun) console.log('BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not set, printing posts instead.')
   for (const post of posts) console.log(`---\n${post.text}\n`)
   process.exit(0)
 }
 
+// Fail loudly rather than skipping: the secret is configured, it just isn't usable.
+if (!identifier) throw new Error('BLUESKY_HANDLE is set but empty once normalized.')
+
 const session = await xrpc('com.atproto.server.createSession', {
-  identifier: process.env.BLUESKY_HANDLE,
+  identifier,
   password: process.env.BLUESKY_APP_PASSWORD,
 })
 for (const post of posts) {
