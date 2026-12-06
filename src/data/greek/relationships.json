@@ -75,6 +75,12 @@
   { "source": "zeus", "target": "cronus", "type": "rival_of", "label": "Overthrew" },
   { "source": "cronus", "target": "tartarus", "type": "located_in", "label": "Imprisoned in" },
 
+  { "source": "oceanus", "target": "metis", "type": "parent_of" },
+  { "source": "tethys", "target": "metis", "type": "parent_of" },
+  { "source": "zeus", "target": "metis", "type": "spouse_of", "label": "His first wife" },
+  { "source": "zeus", "target": "metis", "type": "rival_of", "label": "Swallowed her whole while pregnant" },
+  { "source": "metis", "target": "athena", "type": "parent_of" },
+
   { "source": "zeus", "target": "hera", "type": "spouse_of" },
   { "source": "hera", "target": "ares", "type": "parent_of" },
   { "source": "zeus", "target": "ares", "type": "parent_of" },
