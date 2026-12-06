@@ -13,6 +13,11 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: true
+  # This cancels the whole run, `announce` included. A cancelled run never
+  # retries, and the next push diffs against its sha, so whatever it would have
+  # announced is announced by nobody. Closing that gap means moving `announce`
+  # into its own workflow: a job-level concurrency group cannot exempt a job
+  # from the cancellation of its run.
 
 jobs:
   build:
