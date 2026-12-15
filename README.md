@@ -30,3 +30,22 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Working on Mimir with Claude Code
+
+Starting a Claude Code session here runs `.claude/hooks/session-start.sh`. It
+uses [mise](https://mise.jdx.dev) to install a pinned, checksummed
+[pollen](https://github.com/groupbees/pollen), which deploys the shared review
+agents that `pollen.yaml` pins from
+[jedicouncil/TheJedis](https://gitlab.com/jedicouncil/TheJedis) into `.claude/`.
+Nothing it deploys is committed.
+
+So on your machine, each new session (not a resumed one) needs the network: the
+first downloads the pollen binary into mise's data directory, and every one
+fetches TheJedis from GitLab at the pinned commit, which takes a couple of
+seconds.
+
+Without mise, or offline, the session starts as usual and says in one line that
+the agents were not deployed, or not refreshed if an earlier session left a
+copy. The agents expect the `forge` wrapper from that same project in
+`~/.claude/bin`; its README says how to install it.
